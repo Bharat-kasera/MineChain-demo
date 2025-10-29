@@ -18,6 +18,7 @@ export default function MineOwnerRequestsPage() {
     dropLocation: "",
     material: "",
     quantity: "",
+    ratePerTon: "",
   });
 
   useEffect(() => {
@@ -44,8 +45,9 @@ export default function MineOwnerRequestsPage() {
     
     if (!user) return;
     
-    const newRequest: Request = {
-      id: generateId(),
+    const shipmentId = generateId();
+    const shipmentNotification = {
+      id: shipmentId,
       createdBy: user.id,
       createdByName: user.fullName,
       createdAt: Date.now(),
@@ -53,23 +55,27 @@ export default function MineOwnerRequestsPage() {
       dropLocation: formData.dropLocation,
       material: formData.material,
       quantity: formData.quantity,
-      status: 'pending',
+      ratePerTon: formData.ratePerTon,
+      status: 'new',
+      type: 'shipment_request'
     };
 
     try {
-      const requestsRef = ref(database, `requests/${newRequest.id}`);
-      await set(requestsRef, newRequest);
+      // Send notification to transporters instead of creating a request
+      const notificationRef = ref(database, `shipment_notifications/${shipmentId}`);
+      await set(notificationRef, shipmentNotification);
       
-      toast.success("Request created successfully!");
+      toast.success("Shipment notification sent to transporters!");
       setShowCreateModal(false);
       setFormData({
         pickupLocation: "",
         dropLocation: "",
         material: "",
         quantity: "",
+        ratePerTon: "",
       });
     } catch (error) {
-      toast.error("Failed to create request");
+      toast.error("Failed to send notification");
       console.error(error);
     }
   };
@@ -187,7 +193,7 @@ export default function MineOwnerRequestsPage() {
                   value={formData.pickupLocation}
                   onChange={handleChange}
                   className="w-full px-4 py-3 bg-black border border-zinc-800 rounded-lg focus:outline-none focus:border-amber-500 transition-colors"
-                  placeholder="e.g., Keonjhar Mine Site"
+                  placeholder="e.g., Koida Mine Site"
                   required
                 />
               </div>
@@ -200,7 +206,7 @@ export default function MineOwnerRequestsPage() {
                   value={formData.dropLocation}
                   onChange={handleChange}
                   className="w-full px-4 py-3 bg-black border border-zinc-800 rounded-lg focus:outline-none focus:border-amber-500 transition-colors"
-                  placeholder="e.g., Paradip Port"
+                  placeholder="e.g., Koida, Odisha"
                   required
                 />
               </div>
@@ -232,6 +238,19 @@ export default function MineOwnerRequestsPage() {
                   onChange={handleChange}
                   className="w-full px-4 py-3 bg-black border border-zinc-800 rounded-lg focus:outline-none focus:border-amber-500 transition-colors"
                   placeholder="e.g., 15 Tons"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium mb-2">Rate per Ton *</label>
+                <input
+                  type="text"
+                  name="ratePerTon"
+                  value={formData.ratePerTon}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 bg-black border border-zinc-800 rounded-lg focus:outline-none focus:border-amber-500 transition-colors"
+                  placeholder="e.g., ₹5000"
                   required
                 />
               </div>

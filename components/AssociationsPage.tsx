@@ -1,12 +1,20 @@
 "use client";
 
+import Link from "next/link";
+import toast, { Toaster } from "react-hot-toast";
+
 export default function AssociationsPage() {
   const association = {
     name: "KMATOA",
-    fullName: "Kalinga Mining Association and Transport Operators Association",
-    established: "2018",
-    members: "450+",
-    location: "Bhubaneswar, Odisha"
+    fullName: "Koida Mining Area Truck Owner's Association",
+    established: "1993",
+    members: "800+",
+    location: "Koida, Odisha",
+    pendingDOs: "12"
+  };
+
+  const handleDistributeDOs = () => {
+    toast.success("Distributing pending DOs... (Demo)");
   };
 
   const transporter = {
@@ -25,7 +33,7 @@ export default function AssociationsPage() {
     experience: "12 Years",
     totalTrucks: 4,
     rating: 4.5,
-    location: "Keonjhar, Odisha"
+    location: "Koida, Odisha"
   };
 
   const trucks = [
@@ -36,44 +44,68 @@ export default function AssociationsPage() {
   ];
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold mb-2">Associations</h1>
-        <p className="text-zinc-400">Industry associations and member details</p>
-      </div>
-
-      {/* Association Card */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8">
-        <div className="flex items-start justify-between mb-6">
-          <div>
-            <h2 className="text-3xl font-bold mb-2">{association.name}</h2>
-            <p className="text-lg text-zinc-400">{association.fullName}</p>
-          </div>
-          <div className="px-4 py-2 bg-green-500/20 text-green-500 rounded-lg text-sm font-medium">
-            VERIFIED
-          </div>
+    <>
+      <Toaster position="top-center" />
+      
+      <div className="space-y-8">
+        {/* Header */}
+        <div>
+          <h1 className="text-3xl font-bold mb-2">Associations</h1>
+          <p className="text-zinc-400">Industry associations and member details</p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          <div>
-            <p className="text-sm text-zinc-500 mb-1">Established</p>
-            <p className="text-xl font-semibold">{association.established}</p>
+        {/* Association Card */}
+        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8">
+          <div className="flex items-start justify-between mb-6">
+            <div>
+              <h2 className="text-3xl font-bold mb-2">{association.name}</h2>
+              <p className="text-lg text-zinc-400">{association.fullName}</p>
+            </div>
+            <div className="px-4 py-2 bg-green-500/20 text-green-500 rounded-lg text-sm font-medium">
+              VERIFIED
+            </div>
           </div>
-          <div>
-            <p className="text-sm text-zinc-500 mb-1">Total Members</p>
-            <p className="text-xl font-semibold">{association.members}</p>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
+            <div>
+              <p className="text-sm text-zinc-500 mb-1">Established</p>
+              <p className="text-xl font-semibold">{association.established}</p>
+            </div>
+            <div>
+              <p className="text-sm text-zinc-500 mb-1">Total Members</p>
+              <p className="text-xl font-semibold">{association.members}</p>
+            </div>
+            <div>
+              <p className="text-sm text-zinc-500 mb-1">Location</p>
+              <p className="text-xl font-semibold">{association.location}</p>
+            </div>
+            <div>
+              <p className="text-sm text-zinc-500 mb-1">No of Pending DO</p>
+              <p className="text-xl font-semibold text-amber-500">{association.pendingDOs}</p>
+            </div>
           </div>
-          <div>
-            <p className="text-sm text-zinc-500 mb-1">Location</p>
-            <p className="text-xl font-semibold">{association.location}</p>
-          </div>
-          <div>
-            <p className="text-sm text-zinc-500 mb-1">Status</p>
-            <p className="text-xl font-semibold text-green-500">Active</p>
+
+          {/* Action Buttons */}
+          <div className="flex gap-4 pt-4 border-t border-zinc-800">
+            <Link href="/dashboard/truck_owner/chat?association=true" className="flex-1">
+              <button className="w-full px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-xl font-semibold transition-all flex items-center justify-center gap-2">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                </svg>
+                Group Chat
+              </button>
+            </Link>
+            <button
+              onClick={handleDistributeDOs}
+              className="flex-1 px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white rounded-xl font-semibold transition-all flex items-center justify-center gap-2"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+              Distribute Pending DO
+            </button>
           </div>
         </div>
-      </div>
 
       {/* Transporter Company */}
       <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8">
@@ -177,6 +209,7 @@ export default function AssociationsPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }
 

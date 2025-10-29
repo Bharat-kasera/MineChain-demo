@@ -147,28 +147,54 @@ export default function DeliveryOrdersPage({ role }: DeliveryOrdersPageProps) {
       return;
     }
 
-    // Update status based on current status
+    // Update status based on current status and role
     let newStatus: DeliveryOrder['status'] = foundDO.status;
     
-    if (foundDO.status === 'created') {
-      newStatus = 'loaded';
-    } else if (foundDO.status === 'loaded') {
-      newStatus = 'in_transit';
-    } else if (foundDO.status === 'in_transit') {
-      newStatus = 'delivered';
+    if (role === 'mine_owner') {
+      // Mine owner can change: created → loaded → in_transit
+      if (foundDO.status === 'created') {
+        newStatus = 'loaded';
+      } else if (foundDO.status === 'loaded') {
+        newStatus = 'in_transit';
+      } else {
+        toast.error("Cannot update this status");
+        return;
+      }
     }
 
     try {
       const doRef = ref(database, `delivery_orders/${foundDO.id}`);
       await update(doRef, { status: newStatus });
       
-      toast.success(`Status updated to ${newStatus.toUpperCase()}!`);
+      toast.success(`Status updated to ${newStatus.replace('_', ' ').toUpperCase()}!`);
       setScanInput("");
       setShowScanner(false);
     } catch (error) {
       toast.error("Failed to update status");
       console.error(error);
     }
+  };
+
+  const handleGenerateChallan = async (deliveryOrder: DeliveryOrder) => {
+    if (!user) return;
+    
+    try {
+      const doRef = ref(database, `delivery_orders/${deliveryOrder.id}`);
+      await update(doRef, { status: 'delivered' });
+      
+      toast.success("Challan generated! Status updated to DELIVERED");
+    } catch (error) {
+      toast.error("Failed to generate challan");
+      console.error(error);
+    }
+  };
+
+  const handleViewChallan = () => {
+    toast.success("View Challan (Demo)");
+  };
+
+  const handleMakePayment = () => {
+    toast.success("Payment processed (Demo)");
   };
 
   const getStatusColor = (status: string) => {
@@ -193,7 +219,7 @@ export default function DeliveryOrdersPage({ role }: DeliveryOrdersPageProps) {
             <p className="text-zinc-400">Track and manage delivery orders</p>
           </div>
           
-          {role === 'truck_owner' && (
+          {role === 'mine_owner' && (
             <button
               onClick={() => setShowScanner(true)}
               className="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-xl font-semibold hover:from-amber-600 hover:to-orange-700 transition-all shadow-lg flex items-center gap-2"
@@ -254,18 +280,55 @@ export default function DeliveryOrdersPage({ role }: DeliveryOrdersPageProps) {
                     </div>
                   </div>
                   
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => handleViewDO(deliveryOrder)}
-                      className="px-4 py-2 bg-amber-600 hover:bg-amber-700 rounded-lg font-medium transition-colors"
-                    >
-                      View QR
-                    </button>
-                    <Link href={`/dashboard/${role}/chat?doId=${deliveryOrder.id}`}>
-                      <button className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg font-medium transition-colors">
-                        Chat
+                  <div className="flex flex-col gap-2">
+                    {/* Generate Challan button - only for transporter when in_transit */}
+                    {role === 'transporter' && deliveryOrder.status === 'in_transit' && (
+                      <button
+                        onClick={() => handleGenerateChallan(deliveryOrder)}
+                        className="px-4 py-2 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 rounded-lg font-medium transition-colors whitespace-nowrap"
+                      >
+                        Generate Challan
                       </button>
-                    </Link>
+                    )}
+
+                    {/* View Challan and Make Payment buttons - when delivered */}
+                    {deliveryOrder.status === 'delivered' && (
+                      <>
+                        {(role === 'transporter' || role === 'truck_owner') && (
+                          <button
+                            onClick={handleViewChallan}
+                            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium transition-colors whitespace-nowrap"
+                          >
+                            View Challan
+                          </button>
+                        )}
+                        {role === 'transporter' && (
+                          <button
+                            onClick={handleMakePayment}
+                            className="px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg font-medium transition-colors whitespace-nowrap"
+                          >
+                            Make Payment
+                          </button>
+                        )}
+                      </>
+                    )}
+
+                    {/* Default buttons */}
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => handleViewDO(deliveryOrder)}
+                        className="px-4 py-2 bg-amber-600 hover:bg-amber-700 rounded-lg font-medium transition-colors"
+                      >
+                        View QR
+                      </button>
+                      {role !== 'mine_owner' && (
+                        <Link href={`/dashboard/${role}/chat?doId=${deliveryOrder.id}`}>
+                          <button className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg font-medium transition-colors">
+                            Chat
+                          </button>
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -336,7 +399,12 @@ export default function DeliveryOrdersPage({ role }: DeliveryOrdersPageProps) {
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-6">
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 max-w-lg w-full">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold">Scan QR Code</h2>
+              <div>
+                <h2 className="text-2xl font-bold">Scan QR Code</h2>
+                {role === 'mine_owner' && (
+                  <p className="text-sm text-zinc-400 mt-1">Update status: Created → Loaded → In Transit</p>
+                )}
+              </div>
               <button
                 onClick={() => {setShowScanner(false); setScanInput("");}}
                 className="p-2 hover:bg-zinc-800 rounded-lg transition-colors"

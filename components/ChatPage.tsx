@@ -12,6 +12,20 @@ interface ChatPageProps {
   role: string;
 }
 
+interface ShipmentNotification {
+  id: string;
+  createdBy: string;
+  createdByName: string;
+  createdAt: number;
+  pickupLocation: string;
+  dropLocation: string;
+  material: string;
+  quantity: string;
+  ratePerTon: string;
+  status: string;
+  type: string;
+}
+
 export default function ChatPage({ role }: ChatPageProps) {
   const searchParams = useSearchParams();
   const doId = searchParams.get('doId');
@@ -20,6 +34,7 @@ export default function ChatPage({ role }: ChatPageProps) {
   const [deliveryOrder, setDeliveryOrder] = useState<DeliveryOrder | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [messageText, setMessageText] = useState("");
+  const [shipmentNotifications, setShipmentNotifications] = useState<ShipmentNotification[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -60,6 +75,28 @@ export default function ChatPage({ role }: ChatPageProps) {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
+  useEffect(() => {
+    // For transporters, listen to shipment notifications
+    if (role === 'transporter') {
+      const notificationsRef = ref(database, 'shipment_notifications');
+      const unsubscribe = onValue(notificationsRef, (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          const notificationsArray = Object.keys(data).map(key => ({
+            ...data[key],
+            id: key
+          }));
+          // Sort by newest first
+          setShipmentNotifications(notificationsArray.sort((a, b) => b.createdAt - a.createdAt));
+        } else {
+          setShipmentNotifications([]);
+        }
+      });
+
+      return () => unsubscribe();
+    }
+  }, [role]);
+
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -86,6 +123,76 @@ export default function ChatPage({ role }: ChatPageProps) {
   };
 
   if (!doId) {
+    // Show shipment notifications for transporters
+    if (role === 'transporter') {
+      return (
+        <>
+          <Toaster position="top-center" />
+          
+          <div className="space-y-6">
+            <div>
+              <h1 className="text-3xl font-bold mb-2">Shipment Notifications</h1>
+              <p className="text-zinc-400">New shipment requests from mine owners</p>
+            </div>
+
+            {shipmentNotifications.length === 0 ? (
+              <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-12 text-center">
+                <svg className="w-16 h-16 mx-auto text-zinc-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                </svg>
+                <p className="text-zinc-400">No new shipment notifications</p>
+              </div>
+            ) : (
+              <div className="grid gap-4">
+                {shipmentNotifications.map((notification) => (
+                  <div key={notification.id} className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 hover:border-amber-500/50 transition-all">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <h3 className="text-xl font-semibold">{notification.material}</h3>
+                          <span className="px-3 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-500">
+                            NEW
+                          </span>
+                        </div>
+                        <p className="text-sm text-zinc-400">From: {notification.createdByName}</p>
+                      </div>
+                      <p className="text-sm text-zinc-500">{formatDate(notification.createdAt)}</p>
+                    </div>
+                    
+                    <div className="grid grid-cols-2 gap-4 text-sm mb-4">
+                      <div>
+                        <p className="text-zinc-500">Pickup Location</p>
+                        <p className="font-medium">{notification.pickupLocation}</p>
+                      </div>
+                      <div>
+                        <p className="text-zinc-500">Drop Location</p>
+                        <p className="font-medium">{notification.dropLocation}</p>
+                      </div>
+                      <div>
+                        <p className="text-zinc-500">Quantity</p>
+                        <p className="font-medium">{notification.quantity}</p>
+                      </div>
+                      <div>
+                        <p className="text-zinc-500">Rate per Ton</p>
+                        <p className="font-medium">{notification.ratePerTon}</p>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={() => toast.success("Notification acknowledged (Demo)")}
+                      className="w-full px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white rounded-lg font-medium transition-all"
+                    >
+                      Acknowledge
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </>
+      );
+    }
+    
     return (
       <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-12 text-center">
         <p className="text-zinc-400">Select a delivery order to start chatting</p>

@@ -25,6 +25,7 @@ export interface Request {
   dropLocation: string;
   material: string;
   quantity: string;
+  ratePerTon: string;
   status: 'pending' | 'accepted' | 'rejected';
   assignedTo?: string;
   assignedToName?: string;

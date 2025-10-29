@@ -18,6 +18,7 @@ export default function TransporterRequestsPage() {
     dropLocation: "",
     material: "",
     quantity: "",
+    ratePerTon: "",
   });
 
   useEffect(() => {
@@ -53,6 +54,7 @@ export default function TransporterRequestsPage() {
       dropLocation: formData.dropLocation,
       material: formData.material,
       quantity: formData.quantity,
+      ratePerTon: formData.ratePerTon,
       status: 'pending',
     };
 
@@ -67,6 +69,7 @@ export default function TransporterRequestsPage() {
         dropLocation: "",
         material: "",
         quantity: "",
+        ratePerTon: "",
       });
     } catch (error) {
       toast.error("Failed to create request");
@@ -187,7 +190,7 @@ export default function TransporterRequestsPage() {
                   value={formData.pickupLocation}
                   onChange={handleChange}
                   className="w-full px-4 py-3 bg-black border border-zinc-800 rounded-lg focus:outline-none focus:border-amber-500 transition-colors"
-                  placeholder="e.g., Keonjhar Mine Site"
+                  placeholder="e.g., Koida Mine Site"
                   required
                 />
               </div>
@@ -200,7 +203,7 @@ export default function TransporterRequestsPage() {
                   value={formData.dropLocation}
                   onChange={handleChange}
                   className="w-full px-4 py-3 bg-black border border-zinc-800 rounded-lg focus:outline-none focus:border-amber-500 transition-colors"
-                  placeholder="e.g., Paradip Port"
+                  placeholder="e.g., Koida, Odisha"
                   required
                 />
               </div>
@@ -232,6 +235,19 @@ export default function TransporterRequestsPage() {
                   onChange={handleChange}
                   className="w-full px-4 py-3 bg-black border border-zinc-800 rounded-lg focus:outline-none focus:border-amber-500 transition-colors"
                   placeholder="e.g., 15 Tons"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium mb-2">Rate per Ton *</label>
+                <input
+                  type="text"
+                  name="ratePerTon"
+                  value={formData.ratePerTon}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 bg-black border border-zinc-800 rounded-lg focus:outline-none focus:border-amber-500 transition-colors"
+                  placeholder="e.g., ₹5000"
                   required
                 />
               </div>
