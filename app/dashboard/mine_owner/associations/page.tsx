@@ -6,7 +6,7 @@ import AssociationsPage from "@/components/AssociationsPage";
 export default function MineOwnerAssociationsPage() {
   return (
     <DashboardLayout role="mine_owner">
-      <AssociationsPage />
+      <AssociationsPage role="mine_owner" />
     </DashboardLayout>
   );
 }

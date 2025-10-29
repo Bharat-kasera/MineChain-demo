@@ -29,12 +29,14 @@ interface ShipmentNotification {
 export default function ChatPage({ role }: ChatPageProps) {
   const searchParams = useSearchParams();
   const doId = searchParams.get('doId');
+  const isAssociationChat = searchParams.get('association') === 'true';
   
   const user = useStore((state) => state.user);
   const [deliveryOrder, setDeliveryOrder] = useState<DeliveryOrder | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [messageText, setMessageText] = useState("");
   const [shipmentNotifications, setShipmentNotifications] = useState<ShipmentNotification[]>([]);
+  const [associationMessages, setAssociationMessages] = useState<any[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -73,11 +75,11 @@ export default function ChatPage({ role }: ChatPageProps) {
   useEffect(() => {
     // Scroll to bottom when new messages arrive
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages, associationMessages]);
 
   useEffect(() => {
     // For transporters, listen to shipment notifications
-    if (role === 'transporter') {
+    if (role === 'transporter' && !isAssociationChat) {
       const notificationsRef = ref(database, 'shipment_notifications');
       const unsubscribe = onValue(notificationsRef, (snapshot) => {
         const data = snapshot.val();
@@ -95,12 +97,57 @@ export default function ChatPage({ role }: ChatPageProps) {
 
       return () => unsubscribe();
     }
-  }, [role]);
+  }, [role, isAssociationChat]);
+
+  useEffect(() => {
+    // Listen to association group chat messages
+    if (isAssociationChat) {
+      const associationChatRef = ref(database, 'association_chat');
+      const unsubscribe = onValue(associationChatRef, (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          const messagesArray = Object.keys(data).map(key => ({
+            ...data[key],
+            id: key
+          }));
+          setAssociationMessages(messagesArray.sort((a, b) => a.timestamp - b.timestamp));
+        } else {
+          setAssociationMessages([]);
+        }
+      });
+
+      return () => unsubscribe();
+    }
+  }, [isAssociationChat]);
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!messageText.trim() || !user || !doId) return;
+    if (!messageText.trim() || !user) return;
+
+    // Handle association group chat
+    if (isAssociationChat) {
+      const newMessage = {
+        id: generateId(),
+        senderId: user.id,
+        senderName: user.fullName,
+        message: messageText,
+        timestamp: Date.now(),
+      };
+
+      try {
+        const messageRef = ref(database, `association_chat/${newMessage.id}`);
+        await set(messageRef, newMessage);
+        setMessageText("");
+      } catch (error) {
+        toast.error("Failed to send message");
+        console.error(error);
+      }
+      return;
+    }
+
+    // Handle DO chat
+    if (!doId) return;
 
     const newMessage: ChatMessage = {
       id: generateId(),
@@ -121,6 +168,67 @@ export default function ChatPage({ role }: ChatPageProps) {
       console.error(error);
     }
   };
+
+  // Show association group chat
+  if (isAssociationChat) {
+    return (
+      <>
+        <Toaster position="top-center" />
+        
+        <div className="space-y-6">
+          {/* Header */}
+          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
+            <h3 className="text-xl font-bold mb-2">KMATOA Group Chat</h3>
+            <p className="text-sm text-zinc-400">Association-wide communication for all members</p>
+          </div>
+
+          {/* Chat Messages */}
+          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 h-[500px] flex flex-col">
+            <h2 className="text-xl font-bold mb-4">Messages</h2>
+            
+            <div className="flex-1 overflow-y-auto space-y-4 mb-4">
+              {associationMessages.length === 0 ? (
+                <div className="text-center text-zinc-500 py-12">
+                  No messages yet. Start the conversation!
+                </div>
+              ) : (
+                associationMessages.map((msg) => {
+                  const isOwnMessage = msg.senderId === user?.id;
+                  return (
+                    <div key={msg.id} className={`flex ${isOwnMessage ? 'justify-end' : 'justify-start'}`}>
+                      <div className={`max-w-[70%] ${isOwnMessage ? 'bg-amber-600' : 'bg-zinc-800'} rounded-xl p-4`}>
+                        <p className="text-xs text-white/70 mb-1">{msg.senderName}</p>
+                        <p className="text-white">{msg.message}</p>
+                        <p className="text-xs text-white/50 mt-1">{formatDate(msg.timestamp)}</p>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+              <div ref={messagesEndRef} />
+            </div>
+
+            {/* Message Input */}
+            <form onSubmit={handleSendMessage} className="flex gap-2">
+              <input
+                type="text"
+                value={messageText}
+                onChange={(e) => setMessageText(e.target.value)}
+                className="flex-1 px-4 py-3 bg-black border border-zinc-800 rounded-lg focus:outline-none focus:border-amber-500 transition-colors"
+                placeholder="Type your message..."
+              />
+              <button
+                type="submit"
+                className="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg font-semibold hover:from-amber-600 hover:to-orange-700 transition-all"
+              >
+                Send
+              </button>
+            </form>
+          </div>
+        </div>
+      </>
+    );
+  }
 
   if (!doId) {
     // Show shipment notifications for transporters

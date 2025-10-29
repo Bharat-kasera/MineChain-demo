@@ -38,12 +38,16 @@ export default function AdminResetPage() {
       const deliveryOrders = ref(database, 'delivery_orders');
       const messages = ref(database, 'messages');
       const chatThreads = ref(database, 'chat_threads');
+      const shipmentNotifications = ref(database, 'shipment_notifications');
+      const associationChat = ref(database, 'association_chat');
 
       await Promise.all([
         remove(requests),
         remove(deliveryOrders),
         remove(messages),
-        remove(chatThreads)
+        remove(chatThreads),
+        remove(shipmentNotifications),
+        remove(associationChat)
       ]);
 
       // Clear local storage

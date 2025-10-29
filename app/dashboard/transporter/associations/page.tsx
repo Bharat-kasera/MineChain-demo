@@ -6,7 +6,7 @@ import AssociationsPage from "@/components/AssociationsPage";
 export default function TransporterAssociationsPage() {
   return (
     <DashboardLayout role="transporter">
-      <AssociationsPage />
+      <AssociationsPage role="transporter" />
     </DashboardLayout>
   );
 }

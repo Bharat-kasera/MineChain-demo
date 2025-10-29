@@ -6,7 +6,7 @@ import AssociationsPage from "@/components/AssociationsPage";
 export default function TruckOwnerAssociationsPage() {
   return (
     <DashboardLayout role="truck_owner">
-      <AssociationsPage />
+      <AssociationsPage role="truck_owner" />
     </DashboardLayout>
   );
 }

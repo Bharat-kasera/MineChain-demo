@@ -87,7 +87,7 @@ export default function MapComponent({ trucks }: MapComponentProps) {
 
       {/* Overlay Controls - Fixed positioning */}
       <div className="absolute top-4 left-4 bg-black/90 backdrop-blur-sm border border-zinc-700 rounded-lg px-4 py-2 z-[1000] pointer-events-none shadow-xl">
-        <p className="text-sm font-semibold text-white whitespace-nowrap">Bhubaneswar, Odisha</p>
+        <p className="text-sm font-semibold text-white whitespace-nowrap">Koida, Odisha</p>
         <p className="text-xs text-zinc-400 whitespace-nowrap">Live GPS Tracking</p>
       </div>
 

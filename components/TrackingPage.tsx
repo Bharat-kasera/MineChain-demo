@@ -81,7 +81,7 @@ export default function TrackingPage() {
                     </div>
                     <div>
                       <p className="text-zinc-500">Location</p>
-                      <p className="font-medium">Bhubaneswar</p>
+                      <p className="font-medium">Koida</p>
                     </div>
                   </div>
                 </div>
