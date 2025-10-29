@@ -150,28 +150,28 @@ export default function Home() {
     <div className="min-h-screen bg-black text-white" ref={heroRef}>
       {/* Navigation */}
       <nav className="border-b border-zinc-800 bg-black/50 backdrop-blur-xl fixed w-full z-50">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-3">
-        <Image
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-14 sm:h-16">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <Image
                 src="/icons/Circle_Logo.png" 
                 alt="MineChain Logo" 
-                width={65} 
-                height={65}
-                className="rounded-lg"
+                width={40} 
+                height={40}
+                className="rounded-lg w-8 h-8 sm:w-10 sm:h-10"
               />
-              <span className="text-xl font-bold">MineChain</span>
+              <span className="text-base sm:text-lg lg:text-xl font-bold">MineChain</span>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 sm:gap-4">
               <Link 
                 href="/login" 
-                className="px-4 py-2 text-sm text-zinc-300 hover:text-white transition-colors"
+                className="px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm text-zinc-300 hover:text-white transition-colors"
               >
                 Login
               </Link>
               <Link 
                 href="/signup" 
-                className="px-6 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg text-sm font-medium hover:from-amber-600 hover:to-orange-700 transition-all"
+                className="px-3 sm:px-6 py-1.5 sm:py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg text-xs sm:text-sm font-medium hover:from-amber-600 hover:to-orange-700 transition-all"
               >
                 Get Started
               </Link>
@@ -181,7 +181,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-32 px-6 lg:px-8 relative overflow-hidden min-h-screen flex items-center">
+      <section className="pt-20 sm:pt-28 md:pt-32 pb-16 sm:pb-24 md:pb-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden min-h-screen flex items-center">
         {/* Video Background */}
         <div className="absolute inset-0 z-0">
           <video 
@@ -200,30 +200,30 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto relative z-10 w-full">
           <div className="text-center max-w-4xl mx-auto">
-            <div className="hero-badge inline-flex items-center gap-2 px-4 py-2 bg-zinc-900/80 backdrop-blur-sm border border-zinc-800 rounded-full text-sm text-zinc-400 mb-8">
+            <div className="hero-badge inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-zinc-900/80 backdrop-blur-sm border border-zinc-800 rounded-full text-xs sm:text-sm text-zinc-400 mb-6 sm:mb-8">
               <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
               Live Multi-Device Syncing
             </div>
             
-            <h1 className="hero-title text-5xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent leading-tight">
+            <h1 className="hero-title text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent leading-tight px-2">
               Streamline Your Mining Logistics
-          </h1>
+            </h1>
             
-            <p className="hero-description text-xl text-zinc-400 mb-12 max-w-2xl mx-auto leading-relaxed">
+            <p className="hero-description text-sm sm:text-base md:text-lg lg:text-xl text-zinc-400 mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed px-4">
               Real-time coordination across Truck Owners, Transporters, and Mine Owners. 
               Track deliveries, manage requests, and communicate seamlessly—all in one platform.
             </p>
             
-            <div className="hero-buttons flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="hero-buttons flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4">
               <Link 
                 href="/signup" 
-                className="px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-xl font-semibold hover:from-amber-600 hover:to-orange-700 transition-all shadow-lg shadow-amber-500/20 hover:shadow-amber-500/40"
+                className="px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-xl text-sm sm:text-base font-semibold hover:from-amber-600 hover:to-orange-700 transition-all shadow-lg shadow-amber-500/20 hover:shadow-amber-500/40"
               >
                 Get Started
               </Link>
               <Link 
                 href="#features" 
-                className="px-8 py-4 bg-zinc-900/80 backdrop-blur-sm border border-zinc-800 text-white rounded-xl font-semibold hover:bg-zinc-800 transition-all"
+                className="px-6 sm:px-8 py-3 sm:py-4 bg-zinc-900/80 backdrop-blur-sm border border-zinc-800 text-white rounded-xl text-sm sm:text-base font-semibold hover:bg-zinc-800 transition-all"
               >
                 Explore Features
               </Link>
@@ -233,24 +233,24 @@ export default function Home() {
       </section>
 
       {/* Dashboard Preview Section */}
-      <section className="py-20 px-6 lg:px-8 bg-black" ref={dashboardRef}>
+      <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-black" ref={dashboardRef}>
         <div className="max-w-7xl mx-auto">
           <div className="dashboard-preview relative">
             <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 pointer-events-none"></div>
-            <div className="bg-zinc-900 rounded-2xl border border-zinc-800 p-8 shadow-2xl">
-              <div className="flex items-center gap-2 mb-6">
-                <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                <div className="w-3 h-3 rounded-full bg-green-500"></div>
+            <div className="bg-zinc-900 rounded-xl sm:rounded-2xl border border-zinc-800 p-4 sm:p-6 md:p-8 shadow-2xl">
+              <div className="flex items-center gap-2 mb-4 sm:mb-6">
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-500"></div>
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-yellow-500"></div>
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-500"></div>
               </div>
-              <div className="bg-black rounded-lg p-8 min-h-[300px] flex items-center justify-center border border-zinc-800">
+              <div className="bg-black rounded-lg p-4 sm:p-6 md:p-8 min-h-[200px] sm:min-h-[250px] md:min-h-[300px] flex items-center justify-center border border-zinc-800">
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-gradient-to-br from-amber-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-amber-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                    <svg className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                     </svg>
                   </div>
-                  <p className="text-zinc-500">Real-time Dashboard Preview</p>
+                  <p className="text-xs sm:text-sm md:text-base text-zinc-500">Real-time Dashboard Preview</p>
                 </div>
               </div>
             </div>
@@ -259,13 +259,13 @@ export default function Home() {
       </section>
 
       {/* Roles Section */}
-      <section id="features" className="py-20 px-6 lg:px-8 bg-gradient-to-b from-black to-zinc-950" ref={rolesRef}>
+      <section id="features" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-black to-zinc-950" ref={rolesRef}>
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="section-title text-4xl lg:text-5xl font-bold mb-4">
+          <div className="text-center mb-10 sm:mb-12 md:mb-16">
+            <h2 className="section-title text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 px-4">
               Three Roles, One Platform
             </h2>
-            <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-zinc-400 max-w-2xl mx-auto px-4">
               Designed for seamless collaboration across all stakeholders in the mining logistics chain
             </p>
           </div>
@@ -356,13 +356,13 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 px-6 lg:px-8" ref={featuresRef}>
+      <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8" ref={featuresRef}>
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="section-title text-4xl lg:text-5xl font-bold mb-4">
+          <div className="text-center mb-10 sm:mb-12 md:mb-16">
+            <h2 className="section-title text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 px-4">
               Powerful Features
             </h2>
-            <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-zinc-400 max-w-2xl mx-auto px-4">
               Everything you need to manage mining logistics efficiently
             </p>
           </div>
@@ -433,18 +433,18 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6 lg:px-8" ref={ctaRef}>
+      <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8" ref={ctaRef}>
         <div className="max-w-4xl mx-auto">
-          <div className="cta-section bg-gradient-to-r from-amber-500 to-orange-600 rounded-3xl p-12 text-center">
-            <h2 className="text-4xl font-bold mb-4">
+          <div className="cta-section bg-gradient-to-r from-amber-500 to-orange-600 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 text-center">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 px-2">
               Ready to Transform Your Mining Logistics?
             </h2>
-            <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base md:text-lg text-white/90 mb-6 sm:mb-8 max-w-2xl mx-auto px-2">
               Join the future of mining operations with real-time coordination and seamless workflow management
             </p>
             <Link 
               href="/signup" 
-              className="inline-block px-8 py-4 bg-white text-amber-600 rounded-xl font-semibold hover:bg-zinc-100 transition-all shadow-lg"
+              className="inline-block px-6 sm:px-8 py-3 sm:py-4 bg-white text-amber-600 rounded-xl text-sm sm:text-base font-semibold hover:bg-zinc-100 transition-all shadow-lg"
             >
               Get Started
             </Link>
@@ -453,20 +453,20 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-800 py-12 px-6 lg:px-8">
+      <footer className="border-t border-zinc-800 py-8 sm:py-10 md:py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="flex items-center gap-3">
-            <Image
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-6">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <Image
                 src="/icons/Circle_Logo.png" 
                 alt="MineChain Logo" 
-                width={65} 
-                height={65}
-                className="rounded-lg"
+                width={40} 
+                height={40}
+                className="rounded-lg w-10 h-10 sm:w-12 sm:h-12"
               />
-              <span className="text-xl font-bold">MineChain</span>
+              <span className="text-base sm:text-lg md:text-xl font-bold">MineChain</span>
             </div>
-            <p className="text-sm text-zinc-500">
+            <p className="text-xs sm:text-sm text-zinc-500">
               © 2025 MineChain. All rights reserved.
             </p>
           </div>
